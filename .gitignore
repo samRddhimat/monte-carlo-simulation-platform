@@ -21,6 +21,7 @@ data/processed/*
 # Adhoc Scripts
 
 *.ps1
+*.txt
 
 # IDE
 .vscode/
@@ -29,3 +30,7 @@ data/processed/*
 # OS
 .DS_Store
 Thumbs.db
+
+# Keep dependency files under Git
+!requirements.txt
+!requirements-lock.txt
