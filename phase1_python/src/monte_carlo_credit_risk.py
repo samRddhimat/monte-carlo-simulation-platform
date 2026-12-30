@@ -107,6 +107,19 @@ def run_credit_risk_simulation(
             simulated_losses.sum(axis=1)
         )
 
+    # Value at Risk (VaR)
+    var_95 = np.percentile(portfolio_losses, 95)
+    var_99 = np.percentile(portfolio_losses, 99)
+
+    # Expected Shortfall (ES)
+    es_95 = portfolio_losses[
+        portfolio_losses >= var_95
+    ].mean()
+
+    es_99 = portfolio_losses[
+        portfolio_losses >= var_99
+    ].mean()
+
     # Statistical analysis
     results = {
         "n_simulations": n_simulations,
@@ -122,10 +135,10 @@ def run_credit_risk_simulation(
             portfolio_losses.min(),
         "maximum_loss":
             portfolio_losses.max(),
-        "var_95":
-            np.percentile(portfolio_losses, 95),
-        "var_99":
-            np.percentile(portfolio_losses, 99),
+        "var_95": var_95,
+        "var_99": var_99,
+        "es_95": es_95,
+        "es_99": es_99,
         "probability_loss_above_20m":
             np.mean(portfolio_losses > 20_000_000)
     }
