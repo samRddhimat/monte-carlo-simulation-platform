@@ -34,3 +34,6 @@ Thumbs.db
 # Keep dependency files under Git
 !requirements.txt
 !requirements-lock.txt
+
+# Generated statistical analysis charts
+*.png
