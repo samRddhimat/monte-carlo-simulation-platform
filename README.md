@@ -288,3 +288,38 @@ This is an educational and engineering project using synthetic data. It is not i
 - Review statistical accuracy of tail-risk estimates as simulation counts increase.
 - Add and validate Phase 1 tests for the credit-risk engines.
 - Move to distributed simulation with PySpark in Phase 3 after the statistical foundations are established.
+
+
+## Testing
+
+The project uses pytest for automated testing.
+
+### Run all Phase 1 tests
+
+```bash
+python -m pytest phase1_python/tests/ -v
+```
+
+### Current test coverage
+
+| Test File | Coverage | Tests |
+|---|---|---:|
+| test_pi_simulation.py | Pi estimation and input validation | 4 |
+| test_credit_risk.py | Independent credit risk simulation | 6 |
+| test_correlated_credit_risk.py | Correlated credit risk simulation | 9 |
+| **Total** | | **19** |
+
+### Validation areas
+
+- Simulation reproducibility using random seeds.
+- Expected portfolio loss calculation.
+- Simulation output validation.
+- Value at Risk (VaR) and Expected Shortfall (ES).
+- Asset correlation input validation.
+- Simulation count and batch size validation.
+
+### Python syntax validation
+
+```bash
+python -m compileall -q phase1_python/src/ phase1_python/tests/
+```
