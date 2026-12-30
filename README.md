@@ -164,13 +164,42 @@ python phase1_python/src/analyze_seed_variability.py
 python phase1_python/src/analyze_correlation_sensitivity.py
 ```
 
-Run tests:
+Run the complete Phase 1 test suite:
 
 ```bash
-pytest phase1_python/tests
+python -m pytest phase1_python/tests/ -v
+```
+
+Run Python syntax checks for the Phase 1 source and test files:
+
+```bash
+python -m compileall -q phase1_python/src/ phase1_python/tests/
 ```
 
 Some experiments depend on the generated `data/raw/loans.csv` file. Generate and validate that dataset before running the credit-risk simulations.
+
+---
+
+## Automated testing
+
+Phase 1 uses `pytest` to check core simulation behaviour and input validation.
+
+### Test files and coverage
+
+| Test file | Coverage | Tests |
+|---|---|---:|
+| `test_pi_simulation.py` | Pi estimation, reproducibility, sample sizes and invalid input | 4 |
+| `test_credit_risk.py` | Independent credit-risk simulation, reproducibility, theoretical expected loss, VaR/ES ordering and invalid parameters | 6 |
+| `test_correlated_credit_risk.py` | Correlated simulation, reproducibility, theoretical expected loss, VaR/ES ordering, correlation validation and invalid parameters | 9 |
+| **Total** | | **19** |
+
+The test files have each passed when run individually. Run the complete suite from the repository root to verify them together:
+
+```bash
+python -m pytest phase1_python/tests/ -v
+```
+
+A passing unit-test suite checks the behaviours covered by these tests; it does not, by itself, establish that a statistical model is suitable for real-world risk measurement. Statistical validation and model calibration remain separate activities.
 
 ---
 
@@ -286,40 +315,5 @@ This is an educational and engineering project using synthetic data. It is not i
 - Complete and validate the Phase 1 experiments.
 - Extend correlation sensitivity analysis to include VaR and ES.
 - Review statistical accuracy of tail-risk estimates as simulation counts increase.
-- Add and validate Phase 1 tests for the credit-risk engines.
+- Run the full Phase 1 test suite and review any remaining statistical validation gaps.
 - Move to distributed simulation with PySpark in Phase 3 after the statistical foundations are established.
-
-
-## Testing
-
-The project uses pytest for automated testing.
-
-### Run all Phase 1 tests
-
-```bash
-python -m pytest phase1_python/tests/ -v
-```
-
-### Current test coverage
-
-| Test File | Coverage | Tests |
-|---|---|---:|
-| test_pi_simulation.py | Pi estimation and input validation | 4 |
-| test_credit_risk.py | Independent credit risk simulation | 6 |
-| test_correlated_credit_risk.py | Correlated credit risk simulation | 9 |
-| **Total** | | **19** |
-
-### Validation areas
-
-- Simulation reproducibility using random seeds.
-- Expected portfolio loss calculation.
-- Simulation output validation.
-- Value at Risk (VaR) and Expected Shortfall (ES).
-- Asset correlation input validation.
-- Simulation count and batch size validation.
-
-### Python syntax validation
-
-```bash
-python -m compileall -q phase1_python/src/ phase1_python/tests/
-```
